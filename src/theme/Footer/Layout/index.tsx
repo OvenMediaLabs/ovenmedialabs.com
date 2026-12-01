@@ -9,12 +9,14 @@ import {type ReactNode} from 'react';
 import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {useLocation} from '@docusaurus/router';
 
 export default function FooterLayout(): ReactNode {
   const logoSvg = useBaseUrl('/images/airen_ci/OML_footer_ver.svg');
   const logoPng = useBaseUrl('/images/airen_ci/OML_footer_ver.png');
   const {siteConfig} = useDocusaurusContext();
   const previewSource = (siteConfig.customFields as Record<string, string> | undefined)?.previewSource || '';
+  useLocation();
 
   return (
     <>
@@ -69,6 +71,7 @@ export default function FooterLayout(): ReactNode {
                     <li><Link to="/blog" className="footer-link">Blog</Link></li>
                     <li><Link to="/agplv3" className="footer-link">License Compliance</Link></li>
                     <li><Link to="/eula" className="footer-link">EULA</Link></li>
+                    <li><Link to="/privacy" className="footer-link">Privacy Policy</Link></li>
                   </ul>
                 </div>
                 <div className="footer-col">

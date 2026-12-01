@@ -535,7 +535,8 @@ const config: Config = {
             {label: 'OvenPlayer Guide', to: '/docs/ovenplayer'},
             {label: 'Blog', to: '/blog'},
             {label: 'GitHub', href: 'https://github.com/AirenSoft'},
-            {label: 'Community Discussions', href: 'https://github.com/AirenSoft/OvenMediaEngine/discussions'},
+            {label: 'Community Discussions', href: 'https://github.com/OvenMediaLabs/OvenMediaEngine/discussions'},
+            {label: 'Privacy Policy', to: '/privacy'},
           ],
         },
         {

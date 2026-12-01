@@ -802,6 +802,7 @@ footer { padding-top: 0rem; padding-bottom: 0rem; background-color: #000; }
 .footer-link, .footer-active { font-size: 0.85rem; text-decoration: none; display: block; margin-bottom: 0.5rem; transition: 0.3s; }
 .footer-link { color: var(--text-sub); opacity: 0.6; }
 .footer-link:hover { color: var(--text-sub); opacity: 1; }
+.footer-active { color: var(--text-main); opacity: 1; }
 .footer-active { color: var(--brand-secondary); opacity: 1; }
 
 .address-compact p { margin-bottom: 0.25rem; font-size: 0.8rem; line-height: 1.5; color: var(--text-sub); }
@@ -1902,6 +1903,8 @@ html.plugin-blog article [id] {
     .eula-text { color: color-mix(in srgb, var(--text-main), transparent 30%); font-size: 1rem; line-height: 1.8; margin-bottom: 1.2rem; }
     .eula-text strong { color: var(--text-main); font-weight: 600; }
     .eula-sub-title { color: var(--text-main); font-weight: 600; font-size: 1.1rem; margin-top: 2rem; margin-bottom: 1rem; }
+    .policy-sub-title { color: var(--text-main); font-weight: 400; font-size: 1.3rem; margin-top: 2rem; margin-bottom: 1rem; }
+    .policy-lead { font-size: 1.125rem; }
 
     .eula-list { padding-left: 0; margin-left: 1rem; margin-bottom: 2rem; list-style: none; }
     .eula-list > li { position: relative; padding-left: 1rem; margin-bottom: 0.75rem; font-size: 0.95rem; color: #d1d5db; line-height: 1.7; border-left: 2px solid color-mix(in srgb, var(--brand-secondary), transparent 50%); }
@@ -1909,10 +1912,59 @@ html.plugin-blog article [id] {
     .eula-list ul li { padding-left: 1rem; margin-bottom: 0.6rem; font-size: 0.875rem; color: #9ca3af; border-left: 2px solid color-mix(in srgb, var(--company-primary), transparent 50%); }
     .eula-list:last-child { margin-bottom: 0; }
 
+    /* Privacy / EULA table */
+    .eula-table-wrap {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    table.eula-table {
+        --bs-table-color: color-mix(in srgb, var(--text-main), transparent 15%);
+        --bs-table-bg: transparent;
+        --bs-table-border-color: color-mix(in srgb, var(--bg-surface), transparent 30%);
+        display: table !important;
+        width: 100% !important;
+        table-layout: auto !important;
+        border-collapse: collapse !important;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        margin-bottom: 0 !important;
+        background: transparent !important;
+        color: color-mix(in srgb, var(--text-main), transparent 15%) !important;
+    }
+    .eula-table th,
+    .eula-table td {
+        padding: 0.6rem 0.9rem !important;
+        border: 1px solid color-mix(in srgb, var(--bg-surface), transparent 30%) !important;
+        vertical-align: top;
+        background: transparent !important;
+        color: inherit !important;
+    }
+    .eula-table thead tr {
+        background: color-mix(in srgb, var(--bg-surface), transparent 55%) !important;
+    }
+    .eula-table thead th {
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--text-main) !important;
+        border-bottom: 1px solid color-mix(in srgb, var(--brand-secondary), transparent 65%) !important;
+        background: color-mix(in srgb, var(--bg-surface), transparent 55%) !important;
+    }
+    .eula-table tbody tr:nth-child(even) {
+        background: color-mix(in srgb, var(--bg-middle), transparent 65%) !important;
+    }
+
     .highlight-box {
         background-color: color-mix(in srgb, var(--bg-surface), transparent 50%);
         border: 1px solid var(--bg-surface);
         padding: 25px; border-radius: 12px; margin-bottom: 30px; }
+    .policy-box {
+        background-color: color-mix(in srgb, var(--bg-surface), transparent 50%);
+        border: 1px solid var(--bg-surface);
+        padding: 25px; border-radius: 12px; margin-bottom: 30px; }
+    .policy-box .eula-text { font-size: 0.9rem; margin-bottom: 0.2rem !important; }
+    .policy-box .eula-text.mb-0 { margin-bottom: 0 !important; }
 
     @media (max-width: 991px) {
         .doc-sidebar { display: none; }
