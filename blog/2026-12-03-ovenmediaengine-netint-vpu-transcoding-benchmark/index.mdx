@@ -1,0 +1,115 @@
+---
+slug: ovenmediaengine-netint-vpu-transcoding-benchmark
+title: "OvenMediaEngine Performance Benchmark: 144 ABR Channels on One Server with NETINT VPUs"
+description: "Measured hardware transcoding capacity of OvenMediaEngine Enterprise with NETINT Quadra T1U VPUs: 18 three-rendition ABR channels per card and 144 channels on a single server with eight cards."
+authors: [keukhan]
+tags: [ome, benchmark]
+image: ./hero.png
+keywords: [OvenMediaEngine, OvenMediaEngine Enterprise, NETINT, Quadra T1U, VPU, hardware transcoding, ABR transcoding, benchmark, server capacity]
+---
+
+In the previous post, [OvenMediaEngine Performance Benchmark: Single-Server Capacity](/blog/how-much-can-one-ovenmediaengine-server-handle), we measured how much ingest, playback, and transcoding a single OvenMediaEngine (OME) server can handle.
+
+Transcoding was by far the tightest limit. Transcoding a 1080p input into a three-rendition ABR ladder (1080p / 720p / 480p) with x264 on the CPU topped out at **10 channels**, even on the fastest machine we tested (AMD EPYC 4564P, 16 cores), and a c5.2xlarge cloud instance managed only 2. As promised, this post covers **hardware transcoding**: a single server with eight NETINT Quadra T1U VPUs ran the same ABR workload on **144 channels** in real time.
+
+{/* truncate */}
+
+## Test Scope and Methodology
+
+We measured how many channels a single server can run at once, where each channel transcodes a 1080p stream into a three-rendition ABR ladder (1080p / 720p / 480p). We also compared one VPU with eight to see whether capacity scales with the number of cards. Throughout the test, we recorded the decoder, encoder, and scaler load, power draw, and temperature of each VPU, along with host CPU and memory usage. Hardware transcoding on NETINT Quadra VPUs is a feature of **OvenMediaEngine Enterprise**.
+
+The criteria are the same as in the previous post. We increased the number of channels gradually to find the highest load just before quality broke down, and recorded that load only if it ran without issues.
+
+- **Pass criterion**: every channel must decode and encode in real time (30 fps). A mismatch between input and output frame counts or a drop in frame rate counts as a failure.
+- **Duration**: the maximum load was held for more than 20 minutes.
+
+Every number below is therefore the **maximum load at which quality holds**.
+
+## Test Environment
+
+### Server
+
+| Item | Specification |
+| --- | --- |
+| CPU | AMD EPYC 9354P, 32 cores / 64 threads |
+| Memory | 192 GB |
+| VPU | NETINT Quadra T1U × 8 |
+| OS | Ubuntu 24.04.3 LTS |
+| Software | OvenMediaEngine Enterprise v0.21.x |
+
+<small>The test server and Quadra T1U VPUs were provided by [NETINT](https://netint.com). Thank you for your support.</small>
+
+### Input and Output Profiles
+
+#### Input Profile
+
+| Protocol | Resolution | Video codec | Frame rate | Video bitrate |
+| --- | --- | --- | ---: | ---: |
+| RTMP | 1920 × 1080 | H.264 | 30 fps | 5 Mbps |
+
+#### Output Profiles (ABR)
+
+| Rendition | Resolution | Video codec | Frame rate | Video bitrate |
+| --- | --- | --- | ---: | ---: |
+| 1080p | 1920 × 1080 | H.264 | 30 fps | 5 Mbps |
+| 720p | 1280 × 720 | H.264 | 30 fps | 2.5 Mbps |
+| 480p | 854 × 480 | H.264 | 30 fps | 500 Kbps |
+
+Each channel uses one decoding session and three encoding sessions (1080p, 720p, and 480p). Decoding, scaling, and encoding all run on the VPU.
+
+## Test Results
+
+### Transcoding Capacity: Concurrent ABR Channels
+
+| Configuration | Decoding sessions | Encoding sessions | ABR channels<br />(1080p + 720p + 480p) |
+| --- | ---: | ---: | ---: |
+| Quadra T1U × 1 | 18 | 54 | **18** |
+| Quadra T1U × 8 | 144 | 432 | **144** |
+
+One card handled 18 ABR channels, and eight cards handled exactly eight times as many: 144. OME spread the channels evenly across the cards, so capacity grew in direct proportion to the number of cards.
+
+### VPU Resource Usage (8 Cards, 144 Channels)
+
+| Item | Per card |
+| --- | ---: |
+| Decoder | 45–48% |
+| Encoder | 82–84% |
+| Scaler | 84–89% |
+| Power | About 11–12 W |
+| Temperature | 32–35 °C |
+
+All eight cards showed nearly identical load. The **encoder and scaler** set the limit, running at 80–90%, while the decoder stayed below 50%. With fewer output renditions per channel, each card could therefore handle more channels.
+
+All eight cards together drew about 90 W, or roughly 0.6 W per ABR channel.
+
+### Host Resource Usage
+
+| Item | Usage |
+| --- | ---: |
+| Host CPU | About 33% |
+| Host memory | About 10 GB / 184 GB (5.5%) |
+| OME process memory (RSS) | About 4.7 GB |
+
+Even with 144 channels running, the host CPU was only about 33% busy, leaving the rest for other work such as packet processing, packaging, and delivery to viewers.
+
+### Compared with CPU (x264) Transcoding
+
+![Bar chart of concurrent ABR transcoding channels per server: c5.2xlarge 2, c5.4xlarge 3, Dell PowerEdge R350 5, and Supermicro 10 with CPU (x264); NETINT Quadra T1U × 1 18 and × 8 144 with VPUs](./abr-channels-comparison.svg)
+
+:::info[About this comparison]
+The CPU results come from the previous post. The host servers differ, so this is not a one-to-one comparison. That said, the host CPU had plenty of headroom in this test, which means transcoding capacity was set by the VPUs, not the host CPU.
+:::
+
+A single card (18 channels) already outperformed the best CPU result (10 channels), and one server with eight cards handled about 14 times as many channels as that result.
+
+## Conclusion
+
+Software transcoding consumes a large share of the CPU for every channel, which puts a hard ceiling on how many ABR channels one server can run. With NETINT Quadra VPUs, a single server's transcoding capacity scales with the number of cards installed, and the host CPU stays free for other work.
+
+For capacity planning, treat 18 ABR channels per card as the maximum and plan for 70–80% of that to absorb traffic spikes: **about 13–14 channels per card**, or about 100–115 channels for an eight-card server. Capacity also depends on the number of renditions and the output resolutions, so validate these figures with your own service profiles.
+
+Beyond transcoding, OvenMediaEngine Enterprise also supports [Image Overlay](/docs/ome-enterprise/features/transcoding-and-processing/image-overlay) for logos and watermarks, and [fade in/out](/docs/ome-enterprise/features/workflow-integration-and-external-system-connectivity/scheduled-channel-fade) transitions between Scheduled Channel items, with NETINT VPUs. You can add broadcast graphics without giving up the benefits of hardware transcoding.
+
+If you run large-scale live transcoding, consider hardware transcoding before adding more servers. For setup details, see the OvenMediaEngine Enterprise [Hardware Acceleration](/docs/ome-enterprise/features/transcoding-and-processing/hardware-acceleration) documentation.
+
+Thank you.

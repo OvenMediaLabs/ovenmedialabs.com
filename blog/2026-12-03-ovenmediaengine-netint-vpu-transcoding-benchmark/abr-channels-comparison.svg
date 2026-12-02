@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 574" width="1260" height="574" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1260" height="574" fill="#ffffff"/>
+<text x="40" y="52" font-size="26" font-weight="700" fill="#191919">Concurrent ABR transcoding channels per server</text>
+<text x="40" y="84" font-size="17" fill="#666666">1080p 30fps 5 Mbps input → 1080p + 720p + 480p output, real time</text>
+<rect x="860" y="40" width="16" height="16" rx="3" fill="#f47230"/>
+<text x="884" y="54" font-size="16" fill="#191919">CPU (x264)</text>
+<rect x="1010" y="40" width="16" height="16" rx="3" fill="#257de0"/>
+<text x="1034" y="54" font-size="16" fill="#191919">NETINT VPU</text>
+<line x1="330.0" y1="112" x2="330.0" y2="496" stroke="#bdbdbd" stroke-width="1"/>
+<text x="330.0" y="520" font-size="14" fill="#666666" text-anchor="middle">0</text>
+<line x1="466.7" y1="112" x2="466.7" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="466.7" y="520" font-size="14" fill="#666666" text-anchor="middle">25</text>
+<line x1="603.3" y1="112" x2="603.3" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="603.3" y="520" font-size="14" fill="#666666" text-anchor="middle">50</text>
+<line x1="740.0" y1="112" x2="740.0" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="740.0" y="520" font-size="14" fill="#666666" text-anchor="middle">75</text>
+<line x1="876.7" y1="112" x2="876.7" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="876.7" y="520" font-size="14" fill="#666666" text-anchor="middle">100</text>
+<line x1="1013.3" y1="112" x2="1013.3" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="1013.3" y="520" font-size="14" fill="#666666" text-anchor="middle">125</text>
+<line x1="1150.0" y1="112" x2="1150.0" y2="496" stroke="#ececec" stroke-width="1"/>
+<text x="1150.0" y="520" font-size="14" fill="#666666" text-anchor="middle">150</text>
+<text x="740.0" y="548" font-size="15" fill="#666666" text-anchor="middle">ABR channels</text>
+<text x="310" y="131.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">c5.2xlarge (AWS EC2)</text>
+<text x="310" y="152.0" font-size="14" fill="#666666" text-anchor="end">8 vCPU · CPU (x264)</text>
+<path d="M331,120 H336.9 Q340.9,120 340.9,124 V142 Q340.9,146 336.9,146 H331 Z" fill="#f47230"/>
+<text x="350.9" y="139.0" font-size="18" font-weight="700" fill="#191919">2</text>
+<text x="310" y="195.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">c5.4xlarge (AWS EC2)</text>
+<text x="310" y="216.0" font-size="14" fill="#666666" text-anchor="end">16 vCPU · CPU (x264)</text>
+<path d="M331,184 H342.4 Q346.4,184 346.4,188 V206 Q346.4,210 342.4,210 H331 Z" fill="#f47230"/>
+<text x="356.4" y="203.0" font-size="18" font-weight="700" fill="#191919">3</text>
+<text x="310" y="259.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">Dell PowerEdge R350</text>
+<text x="310" y="280.0" font-size="14" fill="#666666" text-anchor="end">Xeon E-2388G · CPU (x264)</text>
+<path d="M331,248 H353.3 Q357.3,248 357.3,252 V270 Q357.3,274 353.3,274 H331 Z" fill="#f47230"/>
+<text x="367.3" y="267.0" font-size="18" font-weight="700" fill="#191919">5</text>
+<text x="310" y="323.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">Supermicro AS -3015MR</text>
+<text x="310" y="344.0" font-size="14" fill="#666666" text-anchor="end">EPYC 4564P · CPU (x264)</text>
+<path d="M331,312 H380.7 Q384.7,312 384.7,316 V334 Q384.7,338 380.7,338 H331 Z" fill="#f47230"/>
+<text x="394.7" y="331.0" font-size="18" font-weight="700" fill="#191919">10</text>
+<text x="310" y="387.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">NETINT Quadra T1U × 1</text>
+<text x="310" y="408.0" font-size="14" fill="#666666" text-anchor="end">VPU</text>
+<path d="M331,376 H424.4 Q428.4,376 428.4,380 V398 Q428.4,402 424.4,402 H331 Z" fill="#257de0"/>
+<text x="438.4" y="395.0" font-size="18" font-weight="700" fill="#191919">18</text>
+<text x="310" y="451.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">NETINT Quadra T1U × 8</text>
+<text x="310" y="472.0" font-size="14" fill="#666666" text-anchor="end">VPU</text>
+<path d="M331,440 H1113.2 Q1117.2,440 1117.2,444 V462 Q1117.2,466 1113.2,466 H331 Z" fill="#257de0"/>
+<text x="1127.2" y="459.0" font-size="18" font-weight="700" fill="#191919">144</text>
+</svg>
