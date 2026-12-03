@@ -337,3 +337,7 @@ listed here have no version-gated options beyond their minimum version above.
 ### Clustering
 
 - **0.21.2.0**: OVT 2.0 protocol for Origin-Edge relay, which lets Origin and Edge servers be upgraded independently; existing Edges keep working with no configuration changes
+
+### OpenMetrics
+
+- **0.21.3.0**: HTTP request timing metrics on `/v2/metrics` and an `HTTP.Timing` slow request log for LL-HLS, HLS, thumbnail, WHIP, and REST API requests (`<Modules><Measurements><HTTPRequestTiming>`); `<Modules><FrameLatency>` moved to `<Modules><Measurements><FrameLatency>` (old path deprecated)
