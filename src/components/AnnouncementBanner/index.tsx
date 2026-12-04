@@ -1,18 +1,44 @@
 import React, {useState, useEffect} from 'react';
 import {useLocation} from '@docusaurus/router';
+import blogIndex from '@site/src/data/blog-index.json';
 
-const STORAGE_KEY = 'oml_benchmark-single-server';
-const BLOG_SLUG = 'how-much-can-one-ovenmediaengine-server-handle';
-const BLOG_URL = `/blog/${BLOG_SLUG}`;
-const BLOG_TITLE = 'OvenMediaEngine Performance Benchmark: Single-Server Capacity';
-const THUMBNAIL = '/images/blog/benchmark-single-server.png';
+const imageMap: Record<string, string> = (() => {
+  try {
+    const ctx = (require as any).context('@site/blog', true, /\.(png|jpe?g|webp)$/);
+    const map: Record<string, string> = {};
+    (ctx.keys() as string[]).forEach((key: string) => {
+      const m = key.match(/^\.\/(.+)$/);
+      if (m) { const mod = ctx(key); map[m[1]] = (mod as any)?.default ?? mod; }
+    });
+    return map;
+  } catch { return {}; }
+})();
 
+const latest = (blogIndex as any[])[0];
+const BLOG_SLUG = latest?.slug ?? '';
+const BLOG_URL = latest?.permalink ?? '/blog';
+const BLOG_TITLE = latest?.title ?? '';
+const HIGH_PRIORITY_TAGS = ['exhibition', 'benchmark', 'release', 'case-study'];
+const LOW_PRIORITY_TAGS = new Set(['ome', 'ovenplayer', 'ovenmedialabs', 'overmediaengine', 'news']);
+const LABEL = (() => {
+  const tags: string[] = latest?.tags ?? [];
+  return (
+    tags.find(t => HIGH_PRIORITY_TAGS.includes(t.toLowerCase())) ??
+    tags.find(t => !LOW_PRIORITY_TAGS.has(t.toLowerCase())) ??
+    tags.find(t => t.toLowerCase() === 'news') ??
+    tags.find(t => LOW_PRIORITY_TAGS.has(t.toLowerCase()) && t.toLowerCase() !== 'ome') ??
+    tags.find(t => t.toLowerCase() === 'ome') ??
+    tags[0] ?? ''
+  );
+})();
+const THUMBNAIL = latest ? (imageMap[`${latest.dir}/${latest.image}`] ?? '') : '';
+const STORAGE_KEY = `oml_ann_${BLOG_SLUG}`;
 
 export default function AnnouncementBanner(): React.ReactElement | null {
   const {pathname} = useLocation();
   const [visible, setVisible] = useState(false);
 
-  const isOnPost = pathname.includes(BLOG_SLUG);
+  const isOnPost = BLOG_SLUG && pathname.includes(BLOG_SLUG);
 
   useEffect(() => {
     if (isOnPost) {
@@ -46,7 +72,7 @@ export default function AnnouncementBanner(): React.ReactElement | null {
       <a href={BLOG_URL} className="ann-banner-link">
         <img src={THUMBNAIL} className="ann-banner-thumb" alt="" aria-hidden="true" />
         <span className="ann-banner-body">
-          <span className="ann-banner-label">Benchmark</span>
+          <span className="ann-banner-label">{LABEL}</span>
           <span className="ann-banner-title">{BLOG_TITLE}</span>
         </span>
         <span className="ann-banner-arrow" aria-hidden="true">
