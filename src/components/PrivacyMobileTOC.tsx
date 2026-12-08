@@ -4,8 +4,8 @@ import type { ReactNode } from 'react';
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
   { id: 'sec-1',   label: '1. Information We Collect' },
-  { id: 'sec-2',   label: '2. Customer Data' },
-  { id: 'sec-3',   label: '3. Cookies' },
+  { id: 'sec-2',   label: '2. Customer Data & Content' },
+  { id: 'sec-3',   label: '3. Cookies & Technologies' },
   { id: 'sec-4',   label: '4. Data Retention' },
   { id: 'sec-5',   label: '5. Third-Party Disclosures' },
   { id: 'sec-6',   label: '6. Data Storage & Transfers' },
