@@ -1095,9 +1095,16 @@ html.plugin-docs .theme-doc-toc-desktop .table-of-contents > li > .table-of-cont
   color: var(--ifm-color-emphasis-700);
 }
 
+/* Nested ul: reset browser default padding, use margin-left for indent hierarchy.
+ * Stacks per level so L2=10px, L3=20px offset from TOC left edge. */
+html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul {
+  padding-left: 0;
+  margin: 0 0 0 10px;
+}
+
 /* L2 — H3 headings */
 html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul > li > .table-of-contents__link {
-  padding-left: 26px;
+  padding-left: 14px;
   font-size: 0.81rem;
 }
 html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul > li > .table-of-contents__link:not(.table-of-contents__link--active) {
@@ -1106,7 +1113,7 @@ html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul > li > .table-of-c
 
 /* L3 — H4 headings */
 html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul ul > li > .table-of-contents__link {
-  padding-left: 38px;
+  padding-left: 14px;
   font-size: 0.78rem;
 }
 html.plugin-docs .theme-doc-toc-desktop .table-of-contents ul ul > li > .table-of-contents__link:not(.table-of-contents__link--active) {
