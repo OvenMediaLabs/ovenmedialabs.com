@@ -49,7 +49,8 @@ For more details and advanced options, please refer to the [Managed and Instant 
 
 ### RTSP Pull Stream Overview
 
-* RTSP Pull Stream allows OvenMediaEngine Enterprise to connect directly to an external RTSP URL (for example, CCTV, IP Camera, NVR, etc.), pull the media source, and convert it into a service-ready Stream.  &#x20;You can create Streams through RTSP pulling alone, without a dedicated publishing Encoder or Gateway. The created Stream can then be re-delivered via the Protocols you need, such as WebRTC, LLHLS, HLS, and SRT, and connected to your service immediately.
+* RTSP Pull Stream allows OvenMediaEngine Enterprise to connect directly to an external RTSP URL (for example, CCTV, IP Camera, NVR, etc.), pull the media source, and convert it into a service-ready Stream.
+  &#x20;You can create Streams through RTSP pulling alone, without a dedicated publishing Encoder or Gateway. The created Stream can then be re-delivered via the Protocols you need, such as WebRTC, LLHLS, HLS, and SRT, and connected to your service immediately.
 
 #### Why is RTSP Pull Stream needed?
 
@@ -81,7 +82,7 @@ For usage instructions, please refer to the [Publish via RTSP Pull (CCTV)](publi
   * **Name**: The basic name required to create the Scheduled Channel.
   * **Video track**: Determines whether the Scheduled Channel uses a Video track. If Video track is set to `true` but the item has no Video track, an error occurs.
   * **Audio track**: Determines whether the Scheduled Channel uses an Audio track. If Audio track is set to `true` but the item has no Audio track, an error occurs.
-  * **Bypass transcoder****:** If you want to publish the Media Source without transcoding, set this to `true` to enable bypass.
+  * **Bypass transcoder:** If you want to publish the Media Source without transcoding, set this to `true` to enable bypass.
 * By configuring a Fallback Program, the system automatically switches to a fallback input when there is no scheduled program for the current time or when an item error occurs. If the Program is updated or the streaming returns to normal, it switches back to the original Program.
   * **URL**: The location (URL) of the fallback Media Source.
   * **Start**: The start time (in milliseconds) for where playback begins within the fallback Media Source file.
@@ -123,7 +124,7 @@ For more details and advanced options, please refer to the [Scheduled Channels](
 * Multiplex Channel multiplexes multiple Source Streams. A Source Stream can also be loaded as a Stream from a different `Vhost` or `App`.
   * **Name**: The name of the Source Stream to multiplex.
   * **URL**: The location (URL) of the Source Stream.
-  * **Source Track Name**: The Source Track name is either `<OutputProfile><Encodes><VideoName>` or `<OutputProfile><Encodes><AudioName>` of the Source Stream.
+  * **Source Track Name**: The Source Track name is either `<OutputProfile><Encodes><Video><Name>` or `<OutputProfile><Encodes><Audio><Name>` of the Source Stream.
   * **New Track Name**: Because multiple Streams are merged into a single Stream, Track names may collide. This is the Track name remapped for use inside the Multiplex Channel.
 * A Playlist configured in a Multiplex Channel exists only within that Multiplex Channel. The Playlist must be built using the newly mapped Track names in `<SourceStreams>`’s `<TrackMap>`, and it must follow the same structure as `<OutputProfile>`.
   * **WebRTC Auto ABR**: Set to `true` by default. When using WebRTC, it automatically switches renditions.

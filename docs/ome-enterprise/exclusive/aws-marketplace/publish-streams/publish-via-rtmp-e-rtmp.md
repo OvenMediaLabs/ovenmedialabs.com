@@ -32,7 +32,7 @@ For this example, we used OBS Studio, one of the most commonly used live encoder
 ![](../../../images/publish-via-rtmp-e-rtmp-configure-streaming-in-obs.png)
 
 4. On the left side of the Settings window, select the \[Stream] tab.
-5. Under \[Service], select **\[Custom]**, then enter the SRT Ingress URL in the Server field.
+5. Under \[Service], select **\[Custom]**, then enter the RTMP/E-RTMP Ingress URL in the Server field.
    * Ingress URL Format: **`rtmp://`**`{Public IPv4 or Domain}:`**`1935`**`/{app}/{stream}`
 
 

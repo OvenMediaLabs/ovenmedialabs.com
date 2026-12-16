@@ -14,7 +14,7 @@ All certificate and key files must be in PEM format. File names and extensions m
 | ------------------- | -------------------- | ---------------------------------------------------------------- | ----------------------------------------------------- |
 | Let's Encrypt       | `cert.pem`           | `chain.pem`                                                      | `privkey.pem`                                         |
 | ZeroSSL             | `certificate.crt`    | `ca_bundle.crt`                                                  | `private.key`                                         |
-| Sectigo / GoGetSSL  | `yourdomain_com.crt` | <p>`yourdomain_com.`</p><p>`ca-bundle`</p> | <p>`*.key`</p><p>(Your Generated File)</p> |
+| Sectigo / GoGetSSL  | `yourdomain_com.crt` | `yourdomain_com.ca-bundle`                                       | <p>`*.key`</p><p>(Your Generated File)</p> |
 | GoDaddy             | `generated-id.crt`   | `gd_bundle-g2-g1.crt`                                            | <p>`*.key`</p><p>(Your Generated File)</p> |
 | DigiCert / GeoTrust | `Certificate.pem`    | `Intermediate.pem`                                               | <p>`*.key`</p><p>(Your Generated File)</p> |
 | GlobalSign          | `domain.crt`         | `gs_bundle.crt`                                                  | <p>`*.key`</p><p>(Your Generated File)</p> |

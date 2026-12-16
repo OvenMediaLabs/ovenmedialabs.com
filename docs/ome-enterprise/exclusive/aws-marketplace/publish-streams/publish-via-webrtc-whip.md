@@ -10,15 +10,17 @@ In addition, by leveraging WebRTC Simulcast, you can send multiple quality layer
 
 This guide walks you through how to publish a stream via WebRTC/WHIP and how to perform basic playback and status checks after publishing.
 
-<table><thead><tr><th width="151">Item</th><th>Supported</th></tr></thead><tbody><tr><td>Container</td><td>RTP / RTCP</td></tr><tr><td>Security</td><td>DTLS, SRTP</td></tr><tr><td>Transport</td><td>ICE</td></tr><tr><td>Error Correction</td><td>ULPFEC (`VP8`, `H.264`), In-band FEC (`Opus`)</td></tr><tr><td>Codec</td><td>VP8, H.264, H.265, Opus</td></tr><tr><td>Signaling</td><td>Self-Defined Signaling Protocol, Embedded WebSocket-based Server / WHIP</td></tr></tbody></table>
+<table><thead><tr><th width="151">Item</th><th>Supported</th></tr></thead><tbody><tr><td>Container</td><td>RTP / RTCP</td></tr><tr><td>Security</td><td>DTLS, SRTP</td></tr><tr><td>Transport</td><td>ICE</td></tr><tr><td>Error Correction</td><td>NACK + RTX (RFC 4585 / RFC 4588), ULPFEC (`VP8`, `H.264`), In-band FEC (`Opus`)</td></tr><tr><td>Codec</td><td>VP8, H.264, H.265, Opus</td></tr><tr><td>Signaling</td><td>Self-Defined Signaling Protocol, Embedded WebSocket-based Server / WHIP</td></tr></tbody></table>
 
 ## Start Publishing a WebRTC/WHIP Stream
 
 In this example, we use OBS Studio (Option A), one of the most commonly used live encoder software, and the OvenPlayer Demo provided by OvenMedia Labs (Option B).
 
+---
 
+<p style={{marginTop: '1.5rem'}}><span class="badge" style={{backgroundColor: '#fde68a', color: '#78350f', fontSize: '12px', borderRadius: '999px'}}>Option A</span></p>
 
-### \[Option A] Publish from a Live Encoder (OBS Studio)
+### Publish from a Live Encoder (OBS Studio)
 
 ![](../../../images/publish-via-rtmp-e-rtmp-publish-with-a-live-encoder-obs-studio.png)
 
@@ -32,10 +34,8 @@ In this example, we use OBS Studio (Option A), one of the most commonly used liv
 4. In the left menu of Settings, select the \[Stream] tab.
 5. Under \[Service], select **\[WHIP]**, then enter one of the WebRTC/WHIP Ingress URL patterns below in the Server field.
    1. Non-TLS:
-      * WebRTC Input URL Format: **`ws://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=send`**
-      * WHIP URL Format: **`http://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=whip`**
+      * WHIP (Non-TLS) URL Format: **`http://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=whip`**
    2. TLS:
-      * WebRTC (TLS) Input URL Format: **`wss://`**`{Public IPv4 or Domain}:`**`443`**`/{app}/{stream}`**`?direction=send`**
       * WHIP (TLS) URL Format: **`https://`**`{Public IPv4 or Domain}:`**`443`**`/{app}/{stream}`**`?direction=whip`**
 
 
@@ -61,17 +61,19 @@ Setting B-frames to 0 (`bframes=0`) helps reduce playback stuttering in `WebRTC`
 7. If needed, adjust additional settings in tabs such as \[Audio] and \[Video], then click \[OK] to return to the OBS main screen.
 8. Finally, click \[Start Streaming] to begin publishing.
 
+---
 
+<p style={{marginTop: '1.5rem'}}><span class="badge" style={{backgroundColor: '#fde68a', color: '#78350f', fontSize: '12px', borderRadius: '999px'}}>Option B</span></p>
 
-### \[Option B] Publish using the OvenPlayer Demo
+### Publish using the OvenPlayer Demo
 
 ![](../../../images/publish-via-webrtc-whip-option-b-publish-using-the-ovenplayer-demo.png)
 
 1. For Non-TLS, open: [http://demo.ovenplayer.com/demo\_input.html](http://demo.ovenplayer.com/demo_input.html) or For TLS, open: [https://demo.ovenplayer.com/demo\_input.html](https://demo.ovenplayer.com/demo_input.html).
 2. In the \[WebRTC Ingress URL] field, enter one of the WebRTC/WHIP Ingress URL patterns below, depending on whether you use Non-TLS or TLS.
    1. Non-TLS:
-      * WebRTC Input URL Format: **`ws://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=send`**
-      * WHIP URL Format: **`http://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=whip`**
+      * WebRTC (Non-TLS) Input URL Format: **`ws://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=send`**
+      * WHIP (Not-TLS) URL Format: **`http://`**`{Public IPv4 or Domain}:`**`80`**`/{app}/{stream}`**`?direction=whip`**
    2. TLS:
       * WebRTC (TLS) Input URL Format: **`wss://`**`{Public IPv4 or Domain}:`**`443`**`/{app}/{stream}`**`?direction=send`**
       * WHIP (TLS) URL Format: **`https://`**`{Public IPv4 or Domain}:`**`443`**`/{app}/{stream}`**`?direction=whip`**
@@ -84,7 +86,7 @@ If you are not sure about the WebRTC Input or WHIP URL pattern, create a \[Manag
 
 :::
 
-
+---
 
 
 ### Check Stream Status and Playback in the Web Console

@@ -2,11 +2,19 @@
 title: Getting Started on AWS
 description: "Subscribe to and deploy OvenMediaEngine Enterprise on Amazon EC2 from AWS Marketplace."
 sidebar_position: 33
+toc_min_heading_level: 2
+toc_max_heading_level: 4
 ---
 
 ## Subscribe to OvenMediaEngine Enterprise
 
 ![](../../../images/getting-started-on-aws-subscribe-to-ovenmediaengine-enterprise.png)
+
+:::tip
+
+OvenMediaEngine Enterprise offers a two-week free trial on AWS Marketplace. AWS infrastructure costs, including EC2 instance, storage, and network usage charges, still apply during the free trial. Software charges apply according to the plan's pricing terms after the trial ends.
+
+:::
 
 1. Please sign in to [AWS Marketplace](https://aws.amazon.com/marketplace).
 2. Search for **OvenMediaEngine Enterprise**, then open the product page and review the details.
@@ -22,7 +30,7 @@ sidebar_position: 33
 
 ### Launch an EC2 instance
 
-5. After deciding on your subscription, click the \[Launch Software] button displayed shortly after to enter the EC2 Instance configuration page.
+1. After deciding on your subscription, click the \[Launch Software] button displayed shortly after to enter the EC2 Instance configuration page.
    * If the \[Launch Software] button does not appear even after waiting, you can go directly to the page where you can launch the instance by clicking \[AWS Marketplace Software] (or \[Manage Subscriptions]) in the [AWS Console Home](https://console.aws.amazon.com) or [AWS Marketplace](https://aws.amazon.com/marketplace).
 
 
@@ -33,8 +41,10 @@ sidebar_position: 33
 
 :::
 
+---
+<p style={{marginTop: '1.5rem'}}><span class="badge" style={{backgroundColor: '#fde68a', color: '#78350f', fontSize: '12px', borderRadius: '999px'}}>Option A</span></p>
 
-#### \[Option A]  If you select “**Launch from EC2 Console**”
+#### Launch from EC2 Console
 
 ![](../../../images/getting-started-on-aws-launch-an-ec2-instance.png)
 
@@ -55,7 +65,9 @@ For details on the ports included in the \[Vendor-recommended security group], p
 
 ***
 
-#### \[Option B] If you select “**One-click launch from AWS Marketplace**”
+<p style={{marginTop: '1.5rem'}}><span class="badge" style={{backgroundColor: '#fde68a', color: '#78350f', fontSize: '12px', borderRadius: '999px'}}>Option B</span></p>
+
+#### One-click launch from AWS Marketplace
 
 ![](../../../images/getting-started-on-aws-launch-an-ec2-instance-3.png)
 
@@ -73,8 +85,7 @@ For details on the ports included in the \[Vendor-recommended security group], p
 
 :::
 
-
-
+---
 
 ### Check required instance information
 
@@ -178,7 +189,7 @@ If you would like to verify basic operation using other protocols (RTSP Pull, We
 
 
 
-## Play via Egress Protocol (WebRTC, LLHLS, HLS, SRT)
+## Play via Egress Protocols (WebRTC, LL-HLS, HLS, SRT)
 
 ### Play with the embedded player
 
@@ -203,7 +214,7 @@ If you would like to verify basic operation using other protocols (RTSP Pull, We
   * LLHLS URL format: `http[s]://{Public IPv4 or Domain}:{Port}/{App name}/{Stream name}/{Playlist name}.m3u8`
   * HLS URL format: `http[s]://{Public IPv4 or Domain}:{Port}/{App name}/{Stream name}/ts:{Playlist name}.m3u8`
   * WebRTC URL format: `ws[s]://{Public IPv4 or Domain}:{Port}/{App name}/{Stream name}/{Playlist name}`
-  * SRT URL format: `srt://{Public IPv4 or Domain}:{Port}?streamid={Host name}/{App name}{Stream name}/{Playlist name}`
+  * SRT URL format: `srt://{Public IPv4 or Domain}:{Port}?streamid={Virtual Host name}/{App name}/{Stream name}/{Playlist name}`
 
 
 :::tip

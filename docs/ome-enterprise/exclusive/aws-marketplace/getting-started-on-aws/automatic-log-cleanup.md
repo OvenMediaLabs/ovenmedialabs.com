@@ -48,7 +48,7 @@ MIN_RETENTION_DAYS=1    # Min retention period (days) - Safety guard for size li
 MAX_TOTAL_SIZE_MB=1024    # Max allowed size (MB) - e.g., 1GB
 ```
 
-<table><thead><tr><th width="176.2222900390625">Value</th><th width="159.5555419921875" align="center">Input Range</th><th>Description</th></tr></thead><tbody><tr><td>`RETENTION_DAYS`</td><td align="center"><p>0&#126;</p><ul><li>Default: 90</li></ul></td><td>Sets the maximum retention period (days) for stored logs.</td></tr><tr><td>`MIN_RETENTION_DAYS`</td><td align="center"><p>0&#126;</p><ul><li>Default: 1</li></ul></td><td><p>Sets the minimum retention period (days) for stored logs.</p><ul><li>This is a safety guard to prevent files within this period from being deleted, even when the size limit is exceeded.</li></ul></td></tr><tr><td>`MAX_TOTAL_SIZE_MB`</td><td align="center"><p>0&#126;</p><ul><li>Default: 1024</li></ul></td><td>Sets the maximum allowed storage size (MB) for retained logs.</td></tr></tbody></table>
+<table><thead><tr><th width="176.2222900390625">Value</th><th width="159.5555419921875" align="center">Input Range</th><th>Description</th></tr></thead><tbody><tr><td>`RETENTION_DAYS`</td><td align="center"><p>0&#126;</p><ul><li>*Default: 90*</li></ul></td><td>Sets the maximum retention period (days) for stored logs.</td></tr><tr><td>`MIN_RETENTION_DAYS`</td><td align="center"><p>0&#126;</p><ul><li>*Default: 1*</li></ul></td><td><p>Sets the minimum retention period (days) for stored logs.</p><ul><li>This is a safety guard to prevent files within this period from being deleted, even when the size limit is exceeded.</li></ul></td></tr><tr><td>`MAX_TOTAL_SIZE_MB`</td><td align="center"><p>0&#126;</p><ul><li>*Default: 1024*</li></ul></td><td>Sets the maximum allowed storage size (MB) for retained logs.</td></tr></tbody></table>
 
 3. If you modify these variables, the new values will be applied to all `cleanup_logs` entries in the script.
 
@@ -110,6 +110,7 @@ cleanup_logs "/var/log/ovenmediaengine" "events.log.*" 30 1 500
 
 ### Save the Log Cleanup Script
 
-4. After editing the script, save the file to apply the changes immediately. There is no need to restart the instance, restart OvenMediaEngine (service), or re-register the crontab.
+4. After editing the script, save the file. The updated policy will take effect the next time the scheduled cleanup runs. There is no need to restart the virtual machine or the OvenMediaEngine service, or re-register the crontab.
+    - If you are using `vi`, press `Esc`, type `:wq`, and press `Enter` to save the file and exit. 
 
 

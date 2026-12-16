@@ -126,6 +126,28 @@ const fs = require('fs');
 const path = require('path');
 const src = process.env.OML_SRC;
 const dst = process.env.OML_DST;
+function touchMarkdownReferencing(imgName) {
+  const findMd = (d) => {
+    let entries;
+    try { entries = fs.readdirSync(d, { withFileTypes: true }); } catch { return; }
+    for (const e of entries) {
+      const full = path.join(d, e.name);
+      if (e.isDirectory()) { findMd(full); continue; }
+      if (!/\.(md|mdx)$/.test(e.name)) continue;
+      let content;
+      try { content = fs.readFileSync(full, 'utf8'); } catch { continue; }
+      if (!content.includes(imgName)) continue;
+      const marker = `\n<!-- preview-refresh:${Date.now()} -->`;
+      try {
+        fs.writeFileSync(full, content + marker);
+        setTimeout(() => { try { fs.writeFileSync(full, content); } catch {} }, 300);
+        console.log('[preview-watch] refreshed for new image:', path.relative(dst, full));
+      } catch {}
+    }
+  };
+  findMd(dst);
+}
+
 chokidar.watch(src, { ignoreInitial: true }).on('all', (ev, p) => {
   const out = path.join(dst, path.relative(src, p));
   try {
@@ -136,6 +158,9 @@ chokidar.watch(src, { ignoreInitial: true }).on('all', (ev, p) => {
     } else {
       fs.mkdirSync(path.dirname(out), { recursive: true });
       fs.copyFileSync(p, out);
+      if (ev === 'add' && /\.(png|jpg|jpeg|gif|svg|webp|avif)$/i.test(p)) {
+        touchMarkdownReferencing(path.basename(p));
+      }
     }
   } catch (e) {
     console.error('[preview-watch]', e.message);
