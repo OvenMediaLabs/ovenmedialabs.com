@@ -1,26 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 574" width="1260" height="574" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
-<rect width="1260" height="574" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 638" width="1260" height="638" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1260" height="638" fill="#ffffff"/>
 <text x="40" y="52" font-size="26" font-weight="700" fill="#191919">Concurrent ABR transcoding channels per server</text>
 <text x="40" y="84" font-size="17" fill="#666666">1080p 30fps 5 Mbps input → 1080p + 720p + 480p output, real time</text>
 <rect x="860" y="40" width="16" height="16" rx="3" fill="#f47230"/>
 <text x="884" y="54" font-size="16" fill="#191919">CPU (x264)</text>
 <rect x="1010" y="40" width="16" height="16" rx="3" fill="#257de0"/>
 <text x="1034" y="54" font-size="16" fill="#191919">NETINT VPU</text>
-<line x1="330.0" y1="112" x2="330.0" y2="496" stroke="#bdbdbd" stroke-width="1"/>
-<text x="330.0" y="520" font-size="14" fill="#666666" text-anchor="middle">0</text>
-<line x1="466.7" y1="112" x2="466.7" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="466.7" y="520" font-size="14" fill="#666666" text-anchor="middle">25</text>
-<line x1="603.3" y1="112" x2="603.3" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="603.3" y="520" font-size="14" fill="#666666" text-anchor="middle">50</text>
-<line x1="740.0" y1="112" x2="740.0" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="740.0" y="520" font-size="14" fill="#666666" text-anchor="middle">75</text>
-<line x1="876.7" y1="112" x2="876.7" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="876.7" y="520" font-size="14" fill="#666666" text-anchor="middle">100</text>
-<line x1="1013.3" y1="112" x2="1013.3" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="1013.3" y="520" font-size="14" fill="#666666" text-anchor="middle">125</text>
-<line x1="1150.0" y1="112" x2="1150.0" y2="496" stroke="#ececec" stroke-width="1"/>
-<text x="1150.0" y="520" font-size="14" fill="#666666" text-anchor="middle">150</text>
-<text x="740.0" y="548" font-size="15" fill="#666666" text-anchor="middle">ABR channels</text>
+<line x1="330.0" y1="112" x2="330.0" y2="560" stroke="#bdbdbd" stroke-width="1"/>
+<text x="330.0" y="584" font-size="14" fill="#666666" text-anchor="middle">0</text>
+<line x1="466.7" y1="112" x2="466.7" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="466.7" y="584" font-size="14" fill="#666666" text-anchor="middle">25</text>
+<line x1="603.3" y1="112" x2="603.3" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="603.3" y="584" font-size="14" fill="#666666" text-anchor="middle">50</text>
+<line x1="740.0" y1="112" x2="740.0" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="740.0" y="584" font-size="14" fill="#666666" text-anchor="middle">75</text>
+<line x1="876.7" y1="112" x2="876.7" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="876.7" y="584" font-size="14" fill="#666666" text-anchor="middle">100</text>
+<line x1="1013.3" y1="112" x2="1013.3" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="1013.3" y="584" font-size="14" fill="#666666" text-anchor="middle">125</text>
+<line x1="1150.0" y1="112" x2="1150.0" y2="560" stroke="#ececec" stroke-width="1"/>
+<text x="1150.0" y="584" font-size="14" fill="#666666" text-anchor="middle">150</text>
+<text x="740.0" y="612" font-size="15" fill="#666666" text-anchor="middle">ABR channels</text>
 <text x="310" y="131.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">c5.2xlarge (AWS EC2)</text>
 <text x="310" y="152.0" font-size="14" fill="#666666" text-anchor="end">8 vCPU · CPU (x264)</text>
 <path d="M331,120 H336.9 Q340.9,120 340.9,124 V142 Q340.9,146 336.9,146 H331 Z" fill="#f47230"/>
@@ -41,8 +41,12 @@
 <text x="310" y="408.0" font-size="14" fill="#666666" text-anchor="end">VPU</text>
 <path d="M331,376 H424.4 Q428.4,376 428.4,380 V398 Q428.4,402 424.4,402 H331 Z" fill="#257de0"/>
 <text x="438.4" y="395.0" font-size="18" font-weight="700" fill="#191919">18</text>
-<text x="310" y="451.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">NETINT Quadra T1U × 8</text>
+<text x="310" y="451.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">NETINT Quadra T2A × 1</text>
 <text x="310" y="472.0" font-size="14" fill="#666666" text-anchor="end">VPU</text>
-<path d="M331,440 H1113.2 Q1117.2,440 1117.2,444 V462 Q1117.2,466 1113.2,466 H331 Z" fill="#257de0"/>
-<text x="1127.2" y="459.0" font-size="18" font-weight="700" fill="#191919">144</text>
+<path d="M331,440 H500.9 Q504.9,440 504.9,444 V462 Q504.9,466 500.9,466 H331 Z" fill="#257de0"/>
+<text x="514.9" y="459.0" font-size="18" font-weight="700" fill="#191919">32</text>
+<text x="310" y="515.0" font-size="17" font-weight="600" fill="#191919" text-anchor="end">NETINT Quadra T1U × 8</text>
+<text x="310" y="536.0" font-size="14" fill="#666666" text-anchor="end">VPU</text>
+<path d="M331,504 H1113.2 Q1117.2,504 1117.2,508 V526 Q1117.2,530 1113.2,530 H331 Z" fill="#257de0"/>
+<text x="1127.2" y="523.0" font-size="18" font-weight="700" fill="#191919">144</text>
 </svg>
