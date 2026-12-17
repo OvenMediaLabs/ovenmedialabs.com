@@ -2,8 +2,8 @@
   {
     "slug": "ovenmediaengine-netint-vpu-transcoding-benchmark",
     "permalink": "/blog/ovenmediaengine-netint-vpu-transcoding-benchmark",
-    "title": "OvenMediaEngine Performance Benchmark: 144 ABR Channels on One Server with NETINT VPUs",
-    "description": "Measured hardware transcoding capacity of OvenMediaEngine Enterprise with NETINT Quadra T1U VPUs: 18 three-rendition ABR channels per card and 144 channels on a single server with eight cards.",
+    "title": "Performance Benchmark: High-Density Transcoding with NETINT Quadra VPUs",
+    "description": "Measured hardware transcoding capacity of OvenMediaEngine Enterprise with NETINT Quadra VPUs: 18 three-rendition ABR channels per T1U card, 144 channels on one server with eight T1U cards, and 32 channels on a single T2A card.",
     "tags": [
       "ome",
       "benchmark"
