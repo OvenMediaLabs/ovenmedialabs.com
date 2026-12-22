@@ -34,7 +34,9 @@ If you see a license-related alert, such as "Cannot retrieve license information
 
 :::warning
 
-If the issue persists, first check the virtual machine's outbound network connectivity (Network Security Group (NSG) outbound rules, User-Defined Routes (UDRs), NAT Gateway, Azure Firewall, etc.) and confirm that the virtual machine can reach the license server.
+If the issue persists, first check the virtual machine's outbound network connectivity (Network Security Group (NSG) outbound rules, User-Defined Routes (UDRs), NAT Gateway, Azure Firewall, etc.) and confirm that the virtual machine can reach the license server over HTTPS (TCP 443).
+
+If your network allows outbound traffic only to specific destinations, contact us through the [Support Request Process](support-request-process.md) to get the information required to allow access to the license server.
 
 :::
 

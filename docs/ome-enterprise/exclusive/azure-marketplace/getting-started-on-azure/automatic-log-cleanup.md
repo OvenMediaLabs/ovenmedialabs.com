@@ -18,7 +18,7 @@ The default policy for OvenMediaEngine Enterprise on Azure is as follows:
 
 This policy applies to the following logs:
 
-<table><thead><tr><th width="164.7777099609375">Log Type</th><th width="221.6666259765625">Directory</th><th width="199.9998779296875">File Pattern</th><th>Description</th></tr></thead><tbody><tr><td>OvenMediaEngine</td><td>/var/log/ovenmediaengine</td><td>`ovenmediaengine.log.*`</td><td>Rotated Core Engine Logs</td></tr><tr><td>Web Console</td><td>/var/log/ovenmediaengine/ovenstudio</td><td>`oven-studio_*.log`</td><td>Web Console Service Logs</td></tr><tr><td>OvenMediaEngine Delivery</td><td>/var/log/ovenmediaengine/ovenmediaengine-delivery</td><td>`delivery-daemon.log.*`</td><td>Recording Delivery System Logs</td></tr><tr><td>OvenMediaEngine Monitoring</td><td>/var/log/ovenmediaengine</td><td>`events.log.*`</td><td>Monitoring Event Logs</td></tr></tbody></table>
+<table><thead><tr><th width="164.7777099609375">Log Type</th><th width="221.6666259765625">Directory</th><th width="199.9998779296875">File Pattern</th><th>Description</th></tr></thead><tbody><tr><td>OvenMediaEngine</td><td>/var/log/ovenmediaengine</td><td>`ovenmediaengine.log.*`</td><td>Rotated Core Engine Logs</td></tr><tr><td>Web Console</td><td>/var/log/ovenmediaengine/ovenstudio</td><td>`oven-studio_*.log`</td><td>Web Console Service Logs</td></tr><tr><td>OvenMediaEngine Delivery</td><td>/var/log/ovenmediaengine/ovenmediaengine-delivery</td><td>`delivery-daemon.log.*`</td><td>Recording Delivery System Logs</td></tr><tr><td>OvenMediaEngine Monitoring</td><td>/var/log/ovenmediaengine</td><td>`events.log.*`</td><td>Monitoring Event Logs</td></tr><tr><td>OvenMediaEngine Prometheus</td><td>/var/log/ovenmediaengine/prometheus</td><td>`prometheus.log.*`</td><td>Bundled Prometheus Logs</td></tr></tbody></table>
 
 :::note
 
@@ -91,6 +91,9 @@ cleanup_logs "/var/log/ovenmediaengine/ovenmediaengine-delivery" "delivery-daemo
 
 # 4. Events Logs
 cleanup_logs "/var/log/ovenmediaengine" "events.log.*" $RETENTION_DAYS $MIN_RETENTION_DAYS $MAX_TOTAL_SIZE_MB
+
+# 5. Prometheus Logs
+cleanup_logs "/var/log/ovenmediaengine/prometheus" "prometheus.log.*" $RETENTION_DAYS $MIN_RETENTION_DAYS $MAX_TOTAL_SIZE_MB
 ```
 
 
@@ -110,6 +113,9 @@ cleanup_logs "/var/log/ovenmediaengine/ovenmediaengine-delivery" "delivery-daemo
 
 # 4. Events Logs
 cleanup_logs "/var/log/ovenmediaengine" "events.log.*" $RETENTION_DAYS $MIN_RETENTION_DAYS $MAX_TOTAL_SIZE_MB
+
+# 5. Prometheus Logs
+cleanup_logs "/var/log/ovenmediaengine/prometheus" "prometheus.log.*" $RETENTION_DAYS $MIN_RETENTION_DAYS $MAX_TOTAL_SIZE_MB
 ```
 
 #### Syntax

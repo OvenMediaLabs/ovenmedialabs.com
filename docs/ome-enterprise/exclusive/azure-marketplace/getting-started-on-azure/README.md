@@ -76,12 +76,24 @@ Virtual machine size availability may vary depending on your Azure subscription,
 
 3. In the [**Networking**] tab, configure the virtual network, subnet, public IP address, and Network Security Group (NSG) according to your requirements.
    - Configure a public IP address to follow the Web Console access and streaming procedures in this guide.
-   - Allow the inbound traffic required for Web Console access and the streaming protocols you intend to use.
+   - This image includes the inbound port rules required for the Web Console and the streaming protocols. When you keep the default [**NIC network security group**] setting ([**Advanced**] with a new network security group), these rules are added automatically, and the message "This VM image has preconfigured NSG rules" is displayed.
+
+:::note
+
+The preconfigured rules allow access from any source address. You do not need to change them at this stage; you can review and restrict them once the virtual machine is deployed, as described in [Check inbound port rules](#check-inbound-port-rules).
+
+:::
 
 ![](../../../images/getting-started-on-azure-create-vm-review.png)
 
 4. Complete the remaining settings as needed, then click [**Review + create**] to review your configuration.
 5. Once validation is complete, review the configuration and pricing, then click [**Create**] to deploy the virtual machine.
+
+:::info
+
+The message "Unable to retrieve prices and legal terms" may be displayed at the top of the [**Review + create**] tab. It does not affect the deployment, and you can proceed to create the virtual machine.
+
+:::
 
 :::info
 ![](../../../images/getting-started-on-azure-create-vm-pkey.png)
@@ -104,13 +116,13 @@ Keep the downloaded private key in a secure location, as Azure does not store th
 
 7. In the Azure portal (Resources), select your virtual machine and navigate to [**Networking**] &rarr; [**Network settings**].
 
-8. In the [**Inbound port rules**] section, verify that the ports required for OvenMediaEngine Enterprise are allowed. If any required rules are missing, add them to the Network Security Group.
+8. In the [**Inbound port rules**] section, verify that the preconfigured rules for OvenMediaEngine Enterprise are listed. If you selected an existing network security group or deployed the virtual machine with a tool other than the Azure portal, the rules may be missing. In that case, add them to the Network Security Group.
 
 :::info
 
-OvenMediaEngine Enterprise uses different TCP and UDP ports depending on the Ingress and Egress protocols you use. For detailed information on the required ports and protocols, please refer to the [Inbound Port Rules](inbound-port-rules.md) guide.
+The preconfigured rules allow access from any source address, so you can start streaming right away. Before using the virtual machine for your service, we recommend restricting access to SSH and the Web Console to trusted IP addresses and keeping only the ports required for your streaming services.
 
-We recommend restricting access to SSH and the Web Console to trusted IP addresses and allowing only the ports required for your streaming services.
+For the list of ports and protocols and the steps to restrict access, please refer to the [Inbound Port Rules](inbound-port-rules.md) guide.
 
 :::
 
