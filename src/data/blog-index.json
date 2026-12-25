@@ -1,5 +1,18 @@
 [
   {
+    "slug": "ovenmediaengine-0-21-3-performance-benchmark",
+    "permalink": "/blog/ovenmediaengine-0-21-3-performance-benchmark",
+    "title": "Performance Benchmark: Single-Server Capacity (v0.21.3)",
+    "description": "Single-server capacity of OvenMediaEngine v0.21.3: concurrent ingest streams, viewers, and x264 transcoding channels measured on bare-metal servers over RTMP, SRT, WebRTC, and LL-HLS, with estimates for AWS EC2.",
+    "tags": [
+      "ome",
+      "benchmark"
+    ],
+    "date": "2026-12-17",
+    "dir": "2026-12-17-ovenmediaengine-0-21-3-performance-benchmark",
+    "image": "hero.png"
+  },
+  {
     "slug": "ovenmediaengine-netint-vpu-transcoding-benchmark",
     "permalink": "/blog/ovenmediaengine-netint-vpu-transcoding-benchmark",
     "title": "Performance Benchmark: High-Density Transcoding with NETINT Quadra VPUs",
