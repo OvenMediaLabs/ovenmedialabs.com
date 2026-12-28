@@ -1,9 +1,9 @@
 [
   {
-    "slug": "streaming-server-performance-by-protocol",
-    "permalink": "/blog/streaming-server-performance-by-protocol",
-    "title": "Streaming Server Performance Comparison by Protocol",
-    "description": "I measured how many ingest streams and concurrent viewers OvenMediaEngine Enterprise, Ant Media Server Enterprise, Red5 Pro, and Wowza Streaming Engine can each handle on a 4-core server over RTMP, SRT, WHIP, HLS, LL-HLS, and WebRTC, using the same hardware limits and pass criteria, and which resource runs out first.",
+    "slug": "streaming-server-comparison-by-protocol",
+    "permalink": "/blog/streaming-server-comparison-by-protocol",
+    "title": "Streaming Server Comparison: Ingest and Playback Capacity by Protocol",
+    "description": "Compare OvenMediaEngine, Ant Media Server, Red5 Pro, and Wowza Streaming Engine by concurrent ingest streams and viewers across RTMP, SRT, WHIP, HLS, LL-HLS, and WebRTC.",
     "tags": [
       "ome",
       "benchmark"
