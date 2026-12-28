@@ -1,0 +1,196 @@
+---
+slug: streaming-server-comparison-by-protocol
+title: "Streaming Server Comparison: Ingest and Playback Capacity by Protocol"
+description: "Compare OvenMediaEngine, Ant Media Server, Red5 Pro, and Wowza Streaming Engine by concurrent ingest streams and viewers across RTMP, SRT, WHIP, HLS, LL-HLS, and WebRTC."
+authors: [keukhan]
+tags: [ome, benchmark]
+image: ./hero.png
+keywords: [OvenMediaEngine, OvenMediaEngine Enterprise, Ant Media Server, Red5 Pro, Wowza Streaming Engine, streaming server benchmark, server capacity, concurrent viewers, RTMP, SRT, WHIP, HLS, LL-HLS, WebRTC, audio transcoding]
+---
+
+Which streaming server is right for you? Choosing one means weighing many factors: supported protocols and codecs, latency, playback quality, scalability, stability, security, ease of operation, cost, and support. This post focuses on performance, one of these factors, and compares four streaming servers across several ingest and playback protocols. I hope it helps you choose the server that best fits your service.
+
+{/* truncate */}
+
+## Benchmark Scope
+
+This post focuses on live streaming performance: how many streams a server can ingest and how many viewers it can serve at the same time. For ingest, I tested RTMP, SRT, and WHIP. For playback, I tested HLS, LL-HLS, and WebRTC. For each protocol, I measured the maximum number of ingest streams and the maximum number of concurrent viewers for a single stream. I also tested ingest-to-playback combinations that require audio transcoding; those results are covered in a separate section.
+
+This is a capacity benchmark, not a complete evaluation of each product. I did **not** measure video transcoding, recording, latency, or picture quality, so the results should be considered alongside those factors when choosing a streaming server.
+
+I work at OvenMediaLabs, the company behind OvenMediaEngine, and I ran every test myself on **OvenMediaEngine Enterprise**, **Ant Media Server Enterprise**, **Red5 Pro**, and **Wowza Streaming Engine**. I used the same hardware, source video, and pass criteria for all four products. Each server was limited to 4 physical cores and 8 GiB of memory, and to 10 Gbps of egress bandwidth for the HLS and LL-HLS viewer tests. Where differences in server architecture made it impossible to match conditions exactly, I describe the main differences in the test environment and method sections below.
+
+I measured all results in December 2026 using the versions and settings listed below. **Results may differ in other environments or with more product-specific tuning. If you spot a misconfiguration or see something I could do better, let me know. I will look into it and update this post.**
+
+## Test Setup
+
+### Setup and Conditions
+
+The streaming server and the load generator ran on separate CPU sockets in the same machine. The load generator is an in-house tool that requests media like a real player, then checks whether playback starts and whether it rebuffers.
+
+![Test environment: on a single machine with two Intel Xeon Silver 4114 CPUs, load generators on CPU 2 publish RTMP, SRT, and WHIP streams to the streaming server under test on CPU 1 (4 cores, 8 GB RAM), and viewers on CPU 2 play them back over HLS, LL-HLS, and WebRTC](./test-environment.png)
+
+#### Hardware and Resource Limits
+
+| Test item | Details |
+| --- | --- |
+| Server hardware | Intel Xeon Silver 4114 (2.2 GHz base, up to 3.0 GHz), with 4 physical cores allocated to the server and 8 GiB (8.59 GB) of memory |
+| CPU and memory | Each server ran in a Docker container pinned to 4 cores with `--cpuset-cpus` and capped with `--memory` (no swap). |
+| Network | The server and load generator communicated over the loopback interface, not a physical NIC. For the HLS and LL-HLS viewer tests, Linux `tc` limited egress bandwidth to 10 Gbps to emulate a 10GbE NIC. Results with a physical NIC may differ. |
+
+#### Stream and Output Profiles
+
+| Test item | Details |
+| --- | --- |
+| Source stream | 720p30 H.264 at 2.1 Mbps with AAC at 128 kbps. WHIP used Opus. |
+| Video processing | Video was passed through without transcoding. |
+| HLS output | 4-second segments. |
+| LL-HLS output | 6-second segments with 0.5-second partial segments. Ingest tests used each server's default settings. |
+
+#### Test Procedure and Pass Criteria
+
+| Test item | Details |
+| --- | --- |
+| Test procedure | I increased the load in steps. Each step included a 15-second warm-up followed by a 30-second measurement; some steps used a 40-second warm-up. Most steps were run once, while steps near the limit were run 2–4 times. |
+| Playback quality | Playback start failures, rebuffering, and WebRTC packet loss were each required to remain at 1% or less. |
+| Bitrate | The measured bitrate had to be at least 90% of the source bitrate, or at least 90% of the bitrate measured at low load. |
+| Reported values | Results show the last step that passed. CPU shows utilization of the 4 allocated cores, and network shows utilization of the 10 Gbps limit. **Bold** capacity values highlight the reported maximum; **bold** resource values mark the bottleneck. |
+
+#### Server Configurations
+
+| Server | Version | Settings |
+| --- | --- | --- |
+| OvenMediaEngine Enterprise | 0.21.3 | Tuned worker thread counts |
+| Ant Media Server Enterprise | 3.2.0 | JVM heap 6 GB, CPU and memory usage limits disabled, LL-HLS using the paid plugin<br />For the LL-HLS viewer test only: increased the number of HTTP threads and filtered repetitive log output |
+| Red5 Pro | 16.4.2.4 | JVM heap 6 GB, HLS and LL-HLS using a separate video packager (its resource usage is included)<br />LL-HLS output was also enabled during the HLS test, because enabling HLS alone produced empty segments |
+| Wowza Streaming Engine | 4.12.0 | JVM heap 6 GB, G1 garbage collector, more worker threads<br />The Wowza Transcoder was used for audio transcoding in the WebRTC viewer test and the audio transcoding test |
+
+## Results
+
+### Ingest Capacity
+
+For each ingest stream, I attached one viewer and increased the number of streams in steps. The reported maximum is the last step that met the pass criteria. I also checked that the encoders kept up with real time. For OvenMediaEngine Enterprise and Ant Media Server Enterprise, I additionally checked that the server received at least 90% of the source bitrate. For Red5 Pro and Wowza Streaming Engine, I relied on the encoder connection status.
+
+RTMP and SRT streams were played back over LL-HLS, except for Wowza Streaming Engine, which used HLS. WHIP streams were played back over WebRTC. OvenMediaEngine Enterprise was already close to its resource limits at 300 SRT streams, so I did not test beyond that point.
+
+![Maximum ingest streams and resource usage for RTMP, SRT, and WHIP across the four servers](./results-inputs.png)
+
+#### RTMP Ingest
+
+| Server | Max ingest streams | CPU | Memory | Bottleneck |
+| --- | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **300** | 83% | **8.0 GB** | Memory |
+| Ant Media Server Enterprise | **50** | **100%** | 3.9 GB | CPU |
+| Red5 Pro | **50** | **100%** | 2.6 GB | CPU |
+| Wowza Streaming Engine | **175** | **91%** | **7.7 GB** | CPU, Memory |
+
+#### SRT Ingest
+
+| Server | Max ingest streams | CPU | Memory | Bottleneck |
+| --- | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **300** | **97%** | **8.3 GB** | CPU, Memory |
+| Ant Media Server Enterprise | **40** | **83%** | 3.8 GB | CPU |
+| Red5 Pro | **50** | **100%** | 5.5 GB | CPU |
+| Wowza Streaming Engine | **175** | **96%** | **8.1 GB** | CPU, Memory |
+
+#### WHIP Ingest
+
+| Server | Max ingest streams | CPU | Memory | Bottleneck |
+| --- | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **200** | **97%** | 5.5 GB | CPU |
+| Ant Media Server Enterprise | **70** | **100%** | 5.1 GB | CPU |
+| Red5 Pro | **40** | **100%** | 3.9 GB | CPU |
+| Wowza Streaming Engine | **150** | **98%** | **8.0 GB** | CPU, Memory |
+
+### Ingest Capacity with Audio Transcoding
+
+When the ingest and playback protocols differ, the server may have to re-encode the audio because each protocol tends to use a different audio codec. H.264 video can usually be passed through unchanged, but audio often cannot.
+
+- **RTMP → WebRTC (AAC → Opus)**: RTMP encoders usually send AAC. The WebRTC standard ([RFC 7874](https://www.rfc-editor.org/rfc/rfc7874)) requires support for Opus and G.711, and major browsers do not support AAC over WebRTC. If the server forwards AAC unchanged, viewers get video without sound, so the audio has to be converted to Opus.
+- **WebRTC → HLS (Opus → AAC)**: WebRTC (WHIP) encoders usually send Opus. AAC is the most widely supported audio codec for HLS, while Opus is not supported by some players and devices. For reliable audio across devices, the audio has to be converted to AAC.
+
+Audio transcoding adds CPU load for every stream. If a WHIP stream uses VP8, the video also has to be transcoded for HLS playback, so H.264 is the better choice for publishing. All WHIP streams in this test used H.264.
+
+I attached one viewer to each ingest stream and increased the load in steps. A step passed when the video and audio bitrates received by viewers were each at least 90% of their low-load values. For WebRTC → HLS on Red5 Pro and Wowza Streaming Engine, viewers joined 20 seconds after publishing began rather than after 5 seconds. Viewers who joined earlier stalled before enough HLS segments were available.
+
+![Maximum ingest streams with audio transcoding for RTMP to WebRTC and WebRTC to HLS across the four servers](./results-audio.png)
+
+#### RTMP → WebRTC (AAC → Opus)
+
+| Server | Max ingest streams | CPU | Memory | Bottleneck |
+| --- | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **90** | **100%** | 4.3 GB | CPU |
+| Ant Media Server Enterprise | **50** | **100%** | 2.7 GB | CPU |
+| Red5 Pro | **70** | **100%** | 7.0 GB | CPU |
+| Wowza Streaming Engine | **10+**<sup>*</sup> | 49% | 2.9 GB | License limit |
+
+#### WebRTC → HLS (Opus → AAC)
+
+| Server | Max ingest streams | CPU | Memory | Bottleneck |
+| --- | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **110** | **100%** | 5.9 GB | CPU |
+| Ant Media Server Enterprise | **60** | **100%** | 3.8 GB | CPU |
+| Red5 Pro | **30** | **91%** | 4.0 GB | CPU |
+| Wowza Streaming Engine | **10+**<sup>*</sup> | 49% | 3.5 GB | License limit |
+
+<small>\* Measured only up to 10 streams. See the note below.</small>
+
+- The 10-stream result for Wowza Streaming Engine is not a performance limit. The Basic plan I used includes 10 concurrent transcoding channels, so I tested only up to 10 streams. The actual maximum may be higher.
+- Ant Media Server Enterprise was already transcoding audio automatically for WHIP ingest in the previous test, and Red5 Pro was doing so for RTMP and SRT ingest. Those results therefore already include the corresponding transcoding load.
+
+### Concurrent Viewers per Stream
+
+I published one stream and increased the number of viewers in steps. The reported maximum is the last step that met the pass criteria.
+
+For each playback protocol, the source was a single RTMP stream (H.264 + AAC) published with FFmpeg:
+
+| Playback protocol | Ingest protocol | Processing |
+| --- | --- | --- |
+| HLS | RTMP | Video and audio passed through |
+| LL-HLS | RTMP | Video and audio passed through |
+| WebRTC | RTMP | Video was passed through; audio was converted from AAC to Opus |
+
+![Maximum concurrent viewers per stream and resource usage for HLS, LL-HLS, and WebRTC across the four servers](./results-viewers.png)
+
+#### HLS
+
+| Server | Max concurrent viewers | CPU | Memory | Network | Bottleneck |
+| --- | ---: | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **4,000** | 41% | 2.3 GB | **95%** | Network |
+| Ant Media Server Enterprise | **3,500** | **97%** | 2.0 GB | 85% | CPU |
+| Red5 Pro | **3,500** | 44% | 2.7 GB | **86%** | Network |
+| Wowza Streaming Engine | **4,000** | 65% | 3.7 GB | **95%** | Network |
+
+#### LL-HLS
+
+| Server | Max concurrent viewers | CPU | Memory | Network | Bottleneck |
+| --- | ---: | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **3,500** | **99%** | 0.24 GB | 86% | CPU |
+| Ant Media Server Enterprise | **1,000** | **88%** | 4.0 GB | 25% | CPU |
+| Red5 Pro | **3,500** | 89% | 2.0 GB | **91%** | Network |
+| Wowza Streaming Engine | **1,000** | **90%** | 3.6 GB | 25% | CPU |
+
+#### WebRTC
+
+| Server | Max concurrent viewers | CPU | Memory | Network | Bottleneck |
+| --- | ---: | ---: | ---: | ---: | --- |
+| OvenMediaEngine Enterprise | **550** | **90%** | 0.44 GB | 13% | CPU |
+| Ant Media Server Enterprise | **150** | 83% | 1.8 GB | 3% | Delivery |
+| Red5 Pro | **500** | **95%** | 7.0 GB | 11% | CPU |
+| Wowza Streaming Engine | **250** | 47% | 2.2 GB | 6% | Delivery |
+
+- **Delivery** means the per-viewer bitrate dropped before CPU or network usage reached its limit. I did not identify the cause.
+
+## Conclusion
+
+These results show that there is no single best streaming server for every workflow. Even with the same hardware, capacity and bottlenecks varied depending on the product, protocol, and configuration. The playback protocol made the biggest difference: across all four products, the WebRTC viewer count was 15% or less of the HLS viewer count. HLS was generally limited by network bandwidth, LL-HLS by CPU usage, and ingest by CPU or memory.
+
+When choosing a server, start with the protocols your service will actually use. Compare the ingest and playback results for those protocols, then consider which resource becomes the bottleneck. If the network is the limit, adding CPU cores will not increase the viewer count; you need more bandwidth or additional servers. If playback stalls while CPU and network resources are still available, review the server configuration. In two of these tests, adjusting thread and other server settings increased the LL-HLS viewer count about tenfold.
+
+The ingest and playback combination also matters. When their audio codecs differ, transcoding audio for every stream can make CPU usage rise sharply. Size the server for the complete workflow, including the protocols, codecs, and number of concurrent streams and viewers you plan to support.
+
+Use the numbers in this post as a reference for comparing products and planning capacity, not as a guarantee of real-world performance. Viewing patterns, network conditions, players, and product-specific tuning can all affect the result. Test your preferred configuration in your own environment and leave sufficient headroom for production traffic.
+
+---
+
+<small>All product names and trademarks mentioned in this post are the property of their respective owners. OvenMediaLabs is not affiliated with, endorsed by, or sponsored by any of these companies.</small>

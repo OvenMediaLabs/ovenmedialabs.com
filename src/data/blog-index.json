@@ -1,5 +1,18 @@
 [
   {
+    "slug": "streaming-server-comparison-by-protocol",
+    "permalink": "/blog/streaming-server-comparison-by-protocol",
+    "title": "Streaming Server Comparison: Ingest and Playback Capacity by Protocol",
+    "description": "Compare OvenMediaEngine, Ant Media Server, Red5 Pro, and Wowza Streaming Engine by concurrent ingest streams and viewers across RTMP, SRT, WHIP, HLS, LL-HLS, and WebRTC.",
+    "tags": [
+      "ome",
+      "benchmark"
+    ],
+    "date": "2026-12-27",
+    "dir": "2026-12-27-streaming-server-performance-by-protocol",
+    "image": "hero.png"
+  },
+  {
     "slug": "ovenmediaengine-0-21-3-performance-benchmark",
     "permalink": "/blog/ovenmediaengine-0-21-3-performance-benchmark",
     "title": "Performance Benchmark: Single-Server Capacity (v0.21.3)",
