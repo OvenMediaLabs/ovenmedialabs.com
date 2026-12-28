@@ -1,0 +1,131 @@
+---
+slug: ovenmediaengine-0-21-3-performance-benchmark
+title: "Performance Benchmark: Single-Server Capacity (v0.21.3)"
+description: "Single-server capacity of OvenMediaEngine v0.21.3: concurrent ingest streams, viewers, and x264 transcoding channels measured on bare-metal servers over RTMP, SRT, WebRTC, and LL-HLS, with estimates for AWS EC2."
+authors: [keukhan]
+tags: [ome, benchmark]
+image: ./hero.png
+keywords: [OvenMediaEngine, OvenMediaEngine 0.21.3, OvenMediaEngine performance, OvenMediaEngine benchmark, server capacity, concurrent viewers, WebRTC, LL-HLS, RTMP, SRT, TLS, x264 transcoding, AWS EC2, bare metal]
+---
+
+This is a performance report for OvenMediaEngine (OME) v0.21.3. It updates the [v0.21.2 benchmark](/blog/how-much-can-one-ovenmediaengine-server-handle) we published in November and answers the same three questions:
+
+> "How many live streams can one server ingest?"<br />
+> "How many viewers can it serve?"<br />
+> "How many transcoding channels can it run?"
+
+As before, streams and viewers were added to a single OME server until it reached its limit, and the load that one machine could actually handle was recorded.
+
+The biggest change is in ingest. On the same two bare-metal servers, OME took in **1.5 to 4.8 times as many RTMP streams** as in the previous report. This round also adds SRT ingest limits, which our test tool could not reach last time, and compares LL-HLS playback with and without TLS.
+
+{/* truncate */}
+
+## Test Scope
+
+- **Ingest**: how many streams one server can receive at the same time (RTMP, SRT, WebRTC/WHIP)
+- **Playback**: how many viewers can watch a single stream at the same time (WebRTC, LL-HLS)
+- **Transcoding**: how many 1080p streams one server can transcode at the same time. Three renditions that are common in real services were used: **480p (500 Kbps)**, **720p (2.5 Mbps)**, and **1080p (5 Mbps)**.
+
+The tests were run both with **TLS** (encrypted connections such as HTTPS and WSS) and without it (**Non-TLS**). LL-HLS results are shown for both, as Non-TLS / TLS. The other results are combined into one rounded figure.
+
+## Test Methodology
+
+The number of streams or viewers was increased gradually to find the highest load just before quality broke down. That load was then held for one minute and recorded as the result only if no issues occurred.
+
+The pass/fail criterion is the actual viewing quality, not CPU usage:
+
+- **Ingest** fails when more than **5%** of streams stall or fail.
+- **Playback** fails when more than **1%** of viewers stall or fail to play.
+- **Transcoding** fails when encoding can no longer keep up with real time.
+- Any test also fails when OME's internal processing queues start to back up.
+
+Every number below is therefore the **maximum load at which quality holds**. In production, plan for about **70–80%** of these values to leave headroom for traffic spikes.
+
+Both servers ran the same OME version (**v0.21.3**) and the same test streams, with worker thread counts set for each server. Ingest and playback were measured without transcoding (bypass). Transcoding was measured by converting a 1080p 5 Mbps stream on the CPU with x264.
+
+## Test Environment
+
+### Test Setup
+
+Each test targets a single OME server. Load agents send streams to the server (ingest), play streams back from it (playback), and judge each step as pass or fail based on the results.
+
+![Test setup: publish load agents send RTMP, SRT, and WebRTC (WHIP) streams to the OvenMediaEngine server under test, which delivers them over LL-HLS and WebRTC to playback load agents](./test-setup.svg)
+
+- **Ingest tests**: the agents send many streams of the same quality at once. The server only receives them, without transcoding (bypass).
+- **Playback tests**: one stream is published to the server, and the agents increase the number of viewers playing it over WebRTC or LL-HLS.
+- **Transcoding tests**: a 1080p 5 Mbps stream is sent over RTMP, and the server transcodes it with x264 to 480p, 720p, 1080p, or a three-rendition ABR ladder.
+
+### Servers
+
+| Type | Machine | CPU | Memory | Network |
+| --- | --- | --- | --- | --- |
+| Cloud<br />(AWS EC2) | c5.2xlarge | 8 vCPU (Xeon Platinum 8275CL, 4 physical cores)<br />3.0 GHz (up to 3.9 GHz) | 16 GB | Up to<br />10 Gbps |
+| Cloud<br />(AWS EC2) | c5.4xlarge | 16 vCPU (Xeon Platinum 8124M, 8 physical cores)<br />3.0 GHz (up to 3.5 GHz) | 32 GB | Up to<br />10 Gbps |
+| Bare metal<br />(servers.com) | Dell PowerEdge<br />R350 | Intel Xeon E-2388G, 8 cores / 16 threads<br />3.2 GHz (up to 5.1 GHz) | 64 GB | 10 Gbps × 2<br />(bonded) |
+| Bare metal<br />(servers.com) | Supermicro<br />AS -3015MR-H8TNR | AMD EPYC 4564P, 16 cores / 32 threads<br />4.5 GHz (up to 5.7 GHz) | 96 GB | 10 Gbps × 2<br />(bonded) |
+
+:::tip[Bare-metal servers provided by servers.com]
+Both bare-metal servers in this benchmark, the Dell PowerEdge R350 and the Supermicro AS -3015MR-H8TNR, were provided by **[servers.com](https://www.servers.com)**. Thank you for supporting our performance testing.
+:::
+
+### Input Streams
+
+| Rendition<sup>*</sup> | Resolution | Video codec | Frame rate | Video bitrate |
+| --- | --- | --- | ---: | ---: |
+| 480p | 854 × 480 | H.264 | 30 fps | 500 Kbps |
+| 720p | 1280 × 720 | H.264 | 30 fps | 2.5 Mbps |
+| 1080p | 1920 × 1080 | H.264 | 30 fps | 5 Mbps |
+
+<small>\* The same streams were used for ingest and playback tests. Transcoding tests used the 1080p stream as input.</small>
+
+## Test Results
+
+A plus sign (+) marks a lower bound: the actual capacity may be higher.
+
+### Ingest Capacity: Concurrent Input Streams
+
+| Protocol | Quality | c5.2xlarge<br />(cloud, est.) | c5.4xlarge<br />(cloud, est.) | Dell R350<br />(bare metal) | Supermicro<br />(bare metal) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| RTMP | 480p | 180 | 350 | 540 | 1,250 |
+| RTMP | 720p | 160 | 300 | 450 | 1,250 |
+| RTMP | 1080p | 150 | 250 | 300 | 1,100 |
+| SRT | 480p | 190 | 350 | 500 | 1,350 |
+| SRT | 720p | 100 | 200 | 300 | 700 |
+| SRT | 1080p | 80 | 150 | 250 | 450 |
+| WebRTC<br />(UDP / TCP) | 480p | 300 / 450 | 500 / 800 | 840 / 1,200 | 2,000+ / 2,000+ |
+| WebRTC<br />(UDP / TCP) | 720p | 200 / 350 | 350 / 500 | 450 / 550 | 1,200 / 1,250 |
+| WebRTC<br />(UDP / TCP) | 1080p | 150 / 250 | 250 / 350 | 300 / 350 | 800 / 750 |
+
+### Playback Capacity: Concurrent Viewers
+
+| Protocol | Quality | c5.2xlarge<br />(cloud, est.) | c5.4xlarge<br />(cloud, est.) | Dell R350<br />(bare metal) | Supermicro<br />(bare metal) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| WebRTC | 480p | 2,300 | 3,700 | 3,600 | 6,700 |
+| WebRTC | 720p | 850 | 1,600 | 1,600 | 3,200 |
+| WebRTC | 1080p | 560 | 880 | 1,100 | 1,900 |
+| LL-HLS<br />(Non-TLS / TLS) | 480p | 4,500 / 3,500 | 8,500 / 6,000 | 9,000 / 6,500 | 12,000+ / 10,000+ |
+| LL-HLS<br />(Non-TLS / TLS) | 720p | 2,700 / 2,700 | 3,200 / 3,200 | 4,500 / 4,500 | 6,500 / 6,500 |
+| LL-HLS<br />(Non-TLS / TLS) | 1080p | 1,700 / 1,700 | 1,700 / 1,700 | 3,000 / 3,000 | 3,000 / 3,000 |
+
+### Transcoding Capacity: Concurrent Channels (x264)
+
+| Output | c5.2xlarge<br />(cloud, est.) | c5.4xlarge<br />(cloud, est.) | Dell R350<br />(bare metal) | Supermicro<br />(bare metal) |
+| --- | ---: | ---: | ---: | ---: |
+| 480p | 9 | 21 | 25 | 52 |
+| 720p | 7 | 10 | 16 | 36 |
+| 1080p | 4 | 6 | 11 | 19 |
+| ABR<br />(1080p + 720p + 480p) | 2 | 3 | 6 | 9 |
+
+:::info[About transcoding]
+Transcoding numbers are much lower than ingest and playback, and they are close to the v0.21.2 results. Software transcoding on the CPU (x264) spends a lot of CPU on decoding and encoding every channel, which limits how many channels one server can handle. With a three-rendition ABR ladder, the Dell R350 handled 6 channels and the Supermicro averaged 9.
+
+If you need more channels per server, consider hardware transcoding. In our [NETINT VPU benchmark](/blog/ovenmediaengine-netint-vpu-transcoding-benchmark), one server with eight cards ran the same ABR workload on 144 channels.
+:::
+
+## Conclusion
+
+With v0.21.3, a single bare-metal server can take in hundreds to more than a thousand live streams, or serve thousands of viewers. Whether you run your own bare-metal servers or are choosing an instance type on AWS, these numbers can help you size your deployment.
+
+Of course, real-world results will vary with your hardware, network, and stream settings. Use these results as a starting point, and validate them in the environment you plan to run.
+
+Thank you.
